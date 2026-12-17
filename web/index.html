@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>RansomWatch Shield · Security Operations</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<aside class="rail"><div class="brand"><div class="logo">RW</div><div>RansomWatch <small>SHIELD / V8</small></div></div>
+<div class="nav"><a href="#overview" class="active">◈ &nbsp; Overview</a><a href="#lab">▦ &nbsp; Scenario lab</a><a href="#evidence">⌁ &nbsp; Detection evidence</a><a href="#incidents">◉ &nbsp; Incident feed</a></div>
+<div class="railbottom"><div class="label">DEPLOYMENT</div><strong>Local workstation</strong><p>Loopback only · No cloud</p><span class="pill">RESEARCH PROTOTYPE</span></div></aside>
+<main id="overview">
+<header><div><div class="eyebrow">SECURITY OPERATIONS / WORKSPACE</div><h1>Threat monitoring</h1><p>Behavioral detection &amp; evidence-led response</p></div><a class="export" href="/api/report" download>↓ Export audit report</a></header>
+<div class="banner"><span class="dot"></span><div><strong id="connection">Connecting to sensor...</strong><small id="sensor">Waiting for session</small></div><span class="right" id="audit">— events logged</span></div>
+<div class="sectiontop"><h2>Detection overview</h2><div class="switch"><button id="sourceLab" class="selected">Simulation</button><button id="sourceLive">Live observation</button></div></div>
+<div class="metrics">
+<div class="metric"><span>Risk index / 100</span><strong id="risk">0</strong><div class="track"><div id="riskbar"></div></div><small id="severity">NORMAL</small></div>
+<div class="metric"><span>Observed file operations</span><strong id="operations">0</strong><small id="scope">Synthetic event batches</small></div>
+<div class="metric"><span>Alert transitions</span><strong id="alerts">0</strong><small>High &amp; critical severity</small></div>
+<div class="metric"><span>Response status</span><strong class="medium" id="response">Ready</strong><small id="responseNote">Lab containment only</small></div></div>
+<section class="panels">
+<article class="panel chartpanel"><div class="sectiontop"><div><h2>Risk trajectory</h2><p>Latest observed batches · 0–100 index</p></div><span class="legend"><i></i> Risk index</span></div>
+<svg id="chart" viewBox="0 0 640 240" role="img" aria-label="Risk index trajectory"><g class="gridlines"><path d="M44 20H622 M44 70H622 M44 120H622 M44 170H622 M44 220H622"/><text x="4" y="24">100</text><text x="12" y="74">75</text><text x="12" y="124">50</text><text x="12" y="174">25</text><text x="22" y="224">0</text></g><path class="threshold" d="M44 80H622"/><path id="area" class="area" d=""/><polyline id="line" points=""/><g id="markers"></g><text id="emptyChart" x="333" y="116" text-anchor="middle">No observations yet</text></svg>
+<div class="chartfoot"><span>Older observations</span><span>Most recent</span></div></article>
+<article class="panel" id="evidence"><h2>Detection evidence</h2><p>Scoring contributions in the trailing 10-second window.</p><div id="signals" class="signals"></div><div class="recommend"><span>RECOMMENDATION</span><p id="recommendation">Start a scenario or configure a directory sensor.</p></div></article></section>
+<section class="panel" id="lab"><div class="sectiontop"><div><h2>Controlled scenario lab</h2><p>Generate synthetic telemetry. No encryption or file writes.</p></div><label class="toggle"><input type="checkbox" id="auto" checked><span>Auto-contain lab</span></label></div>
+<div class="scenarios"><button data-scenario="normal"><b>Normal workstation</b><span>Routine file activity</span><small>Run scenario →</small></button><button data-scenario="backup"><b>Bulk backup</b><span>Benign high-volume workload</span><small>Run scenario →</small></button><button data-scenario="ransomware" class="threat"><b>Ransomware-like burst</b><span>Simulated multi-signal anomaly</span><small>Run scenario →</small></button></div><p id="labStatus" role="status">Lab ready</p></section>
+<section class="panel" id="incidents"><div class="sectiontop"><div><h2>Incident feed</h2><p>Evidence-driven alerts for the selected source.</p></div></div><div class="tablewrap"><table><thead><tr><th>Time (UTC)</th><th>Severity</th><th>Risk</th><th>Finding</th><th>Response</th></tr></thead><tbody id="incidentRows"></tbody></table></div></section>
+<footer>RansomWatch Shield V8 · Defensive research prototype · Live directory observations never trigger process suspension.</footer>
+</main></body></html>
