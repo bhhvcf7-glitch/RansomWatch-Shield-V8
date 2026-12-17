@@ -40,7 +40,9 @@ def snapshot(root: Path, limit=5000) -> Snapshot:
                     if visited > limit:
                         return Snapshot(files, False, errors + 1)
                     try:
-                        st = entry.stat(follow_symlinks=False)
+                        # DirEntry.stat returns zero file IDs on Windows; use os.stat
+                        # for stable identity-based rename correlation on both platforms.
+                        st = os.stat(entry.path, follow_symlinks=False)
                         # Skip symlinks and Windows reparse points.
                         if stat.S_ISLNK(st.st_mode) or getattr(st, "st_file_attributes", 0) & 0x400:
                             continue

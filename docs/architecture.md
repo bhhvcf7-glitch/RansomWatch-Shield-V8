@@ -44,6 +44,10 @@ Next research phase: collect authorized labelled benign activity (backup, editor
 - Test in disposable Windows VMs with authorized datasets and no production processes.
 - Coordinate host isolation and recovery with an organization's incident-response workflow. Validate rollback and evidence preservation, not just detector scores.
 
+## Platform compatibility
+The scanner uses `os.stat(..., follow_symlinks=False)` rather than DirEntry.stat because the latter can return zero file IDs on Windows. Stable identities are correlated only when unique; identity-free filesystems fall back to distinct creation/removal observations.
+
 ## References
+- Python OS documentation (DirEntry.stat): https://docs.python.org/3.11/library/os.html#os.DirEntry.stat
 - Microsoft Learn, SuspendThread: https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-suspendthread — suspending arbitrary threads can create lock-related hangs, so the native prototype uses cooperative events.
 - CISA/MS-ISAC Ransomware Guide: https://www.cisa.gov/sites/default/files/publications/CISA_MS-ISAC_Ransomware%20Guide_S508C_.pdf — incident containment and coordinated response.
